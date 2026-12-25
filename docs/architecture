@@ -1,1 +1,119 @@
+# Architecture
 
+This document describes how the MacroBrain n8n template is built, from data collection to the finished briefing. You can read it instead of a screenshot of the canvas. It matches the structure of the workflows in `workflows/`.
+
+## Overview
+
+MacroBrain is a scheduled data pipeline in n8n. Each run follows the same six stages:
+
+1. **Trigger:** a schedule starts the run.
+2. **Collect:** HTTP Request nodes fetch indicator series, news feeds and the economic calendar.
+3. **Standardise:** Code nodes give every series a consistent label, date and format.
+4. **Merge:** related series are combined into one stream by label.
+5. **Compute:** spreads, ratios, summary statistics and composite readings are calculated.
+6. **Brief and store:** the results are assembled into a structured briefing input, optionally summarised by a language model, and saved.
+
+## Design principles
+
+- **One label per indicator.** Every series gets a unique, readable label early in the flow. Later steps find data by label, never by node position, so adding or removing a series does not break downstream nodes.
+- **Collect first, interpret later.** Fetching, cleaning and calculating are separate stages. A failed or changed data source affects only the collection stage.
+- **Free public sources only.** The template uses open data and public feeds, so anyone can run it with a free FRED key.
+- **Plain, readable logic.** Calculations live in Code nodes that you can open and edit. Nothing is hidden in a black box.
+- **Keys stay out of the workflow.** Credentials are held in n8n's credential store, and placeholders mark anything the user must fill in.
+
+## Stage 1: Triggers and scheduling
+
+Schedule and Cron nodes start the pipeline. Typical use:
+
+- A **daily run** that refreshes market and news data and produces the daily briefing.
+- **Weekly runs** that refresh the weekly indicators and produce the weekly briefings.
+- A **monthly run**, scheduled near month-end, that rolls the period up into a monthly summary.
+
+A small date step creates the run date and look-back windows (for example, "this week" and "last month") that later nodes use.
+
+## Stage 2: Collection
+
+Data comes in through HTTP Request nodes, in three groups.
+
+**Data series.** Indicator values are pulled from public statistical sources: FRED, the ECB Data Portal, the Bundesbank and CFTC positioning reports, plus market-data endpoints for prices and indices. Each node requests one series (or a small batch) and returns recent observations. Coverage includes rates and yield curves, credit spreads, liquidity and funding markets, FX, equities and sectors, volatility and sentiment, housing, labour and consumer data, commodities, central-bank balance sheets and positioning.
+
+**News feeds.** News is read from public RSS feeds and grouped by theme:
+- Commodity news: agriculture, metals, natural gas, oil.
+- Macro news and commentary.
+- Monetary policy and central-bank news.
+- Breaking market news.
+- A monthly macro news feed.
+
+**Economic calendar.** A calendar feed supplies scheduled releases (CPI, PMI and so on) with impact level, forecast, previous value and, where the feed provides it, the actual value.
+
+## Stage 3: Standardisation
+
+Each source returns a different format. Code nodes transform the raw responses into one consistent record:
+
+- `label`: unique indicator name
+- `date`: observation date
+- `value`: numeric value
+- `unit` and `source`: for transparency
+
+Date parsing, missing values and number formats are handled here, so later stages see the same shape of data regardless of where it came from.
+
+## Stage 4: Merging
+
+Merge nodes combine the standardised streams:
+
+- **News merges (append).** Feeds on the same theme are appended into one list, for example the four commodity feeds into "commodity news", and the macro, monetary-policy and market-news feeds into "macro news".
+- **Series merges.** Related indicators are combined into a single item set, so a calculation can find every input it needs in one place.
+- **Lookup by label.** Calculation nodes find each input with a lookup by label (for example `items.find` on the label). This is why consistent labelling in Stage 3 matters.
+
+## Stage 5: Calculations and composites
+
+A shared calculation step computes summary statistics per labelled series, such as the latest value and recent changes. On top of that, specific calculation nodes produce derived indicators:
+
+- **Spreads:** for example BAA-AAA, HY-IG and IORB-SOFR.
+- **Ratios and relative measures:** for example oil/copper, gold/oil, wheat-corn and the Tier-2 share of commercial paper.
+- **Composite indicators:** several related series combined into one reading. Examples are the **housing composite** (permits, starts, sales, supply and prices) and the **consumer and labour composite** (jobless claims, hours, participation, income, savings and expectations). Credit and funding readings can be grouped the same way.
+
+Composite logic is in Code nodes, so you can change the inputs or the weighting.
+
+## Stage 6: Economic events and surprises
+
+The calendar node splits the feed into groups:
+
+- Events due **today**, by impact level (high and medium).
+- Events **already released**, with a neutral tag: above forecast, below forecast or in line.
+- The **high-impact events for the week ahead**.
+- A flag showing whether the feed supplied actual values at all.
+
+On Mondays the look-back reaches back to Friday. The tags are descriptive only. They compare an actual value with its forecast and make no claim about market impact.
+
+## Stage 7: Briefing assembly
+
+The briefing node collects everything for the period into one structured input:
+
+- The latest values and changes for each indicator group.
+- The composite readings.
+- The merged news by theme.
+- Events released and events upcoming.
+
+Separate prompts and formats exist for the **daily**, **weekly** and **monthly** outputs. Without a language model, this structured input is already a usable report.
+
+## Stage 8: Optional language-model step
+
+If you add an LLM node and your own API key, the structured input is sent with a briefing prompt and returned as a written summary. This step is optional and replaceable. You can switch provider, edit the prompt, or remove the step.
+
+## Stage 9: Storage and delivery
+
+Results can be written to Google Sheets (or another store) so there is a history of each run. The same output can be sent on by email or chat with the matching n8n node.
+
+## Extending the template
+
+- **New indicator:** duplicate a collection node, change the series ID, give it a unique label, and include it in the right merge.
+- **New composite:** add a Code node that looks up its inputs by label and outputs one reading.
+- **New news theme:** add a feed node and append it to the right merge.
+- **New output:** add a node after Stage 7, for example email, chat or a database.
+
+## Known limitations
+
+- Free sources can change their format or go offline. Expect to maintain collection nodes.
+- Series differ in frequency and publication lag, so "latest" means the latest available observation for that series.
+- Third-party feeds have their own terms of use. Check them before redistributing any data.
