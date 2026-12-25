@@ -252,7 +252,7 @@ Released under the MIT Licence. See [`LICENSE`](LICENSE). Third-party data remai
 If this template saved you time, you can support its maintenance:
 
 - Ko-fi: `https://ko-fi.com/mirmiroslav51158`
-- Buy Me a Coffee: `buymeacoffee.com/myro342`
+- Buy Me a Coffee: `https://buymeacoffee.com/myro342`
 
 A paid Starter Kit with a step-by-step setup guide and video walkthrough may be available. See the links above.
 
