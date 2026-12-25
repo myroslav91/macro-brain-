@@ -1,0 +1,147 @@
+# SATURDAY WEEKLY SYNTHESIS — 2026-11-28
+---
+
+## WEEK IN REVIEW (23–27 NOV)
+
+**RATES**
+- ⚪ 10Y held a 4.85–4.92% band with no break. Hormuz flight-to-safety bid faded fast.
+
+**CREDIT**
+- 🟡 EMBI was already widening before the Nvidia move and no intraweek tightening was confirmed. Credit did not endorse the equity bounce.
+
+**FED / CBs**
+- 🟡 HAWKISH: FOMC Oct minutes held December hike odds at 95–99%.
+- 🟡 BoC repriced most aggressively after hawkish member commentary.
+- ⚪ ECB: marginal dovish relief from softer French and Spanish inflation, no repricing off a December hike.
+- ⚪ Every major CB is hawkish except the RBA, which is cut-biased.
+
+**LABOUR**
+- ⚪ US jobless claims 189k, below the prior week. Forecast and prior exact: N/A. German unemployment slightly higher, negligible market impact.
+
+**FIN CONDITIONS**
+- 🟡 NFCI tightened WoW but remains negative. SOFR-IORB turned more negative (value N/A). Net system liquidity rose (size N/A).
+
+**COMMODITIES**
+- 🟡 WTI oscillated from near the $80 support to above $84 mid-week. Hormuz mines hit tankers, an LNG carrier exploded and Libya cut output. Growth fears capped the premium.
+- 🔴 GOLD +2.9% Friday after a Mon–Fri bid, decoupling from rising yields.
+
+**FX**
+- 🟡 EUR/CHF at its lowest since March (level N/A), a CHF safe-haven signal. DXY sideways, no major pair moved more than 1%.
+
+**SENTIMENT**
+- 🔴 Nvidia CEO reinstatement under White House pressure: stock +30%, Nasdaq +6.5% in one session. VIX stayed above 25, so the options market refused to ratify the rally.
+- ⚪ Risk tone was V-shaped. Hedge funds added shorts through Tuesday, then reversed Thursday.
+
+---
+
+## 3-WEEK CONTEXT (13–27 NOV)
+
+**Persisting all 3 weeks**
+- EMBI widened from the low-3.20s to the mid-3.50s, above its 5-year average.
+- NFCI tightened from about -0.51 to -0.44.
+- Fed December hike odds rose from 88% to 99%.
+- Claims stayed low, 200k to 189k.
+
+**Reversed or stalled this week**
+- 10Y fell from above 5.1% to the high-4.8s over three weeks, but this week it went flat (stall).
+- Gold: week 2 fell from about $3,900 to $3,575 on margin liquidation, then rebounded about 3% in week 3.
+- Oil fell from about $89 to the low-$80s and is now range-bound.
+
+**Stuck zone**
+- VIX went 18, then 31, then 25. It has stayed in warning territory (above 25) for 2 of 3 weeks.
+- USD/JPY stayed near 159–160 (intervention risk) and DXY was rangebound.
+
+**Theme**
+- 🟡 Stagflation tension: tightening plus a growth scare. December FOMC is the key event (date N/A).
+
+---
+
+## COT (CFTC Legacy)
+
+- ⚠️ **STALE:** the report date is 2026-11-17, no new data and the 11-24 release is delayed. Use for level context only.
+- ⚡ None: no contract has both a level flag and a weekly-change flag.
+
+**🔴 LEVEL (both groups beyond the 5th/95th percentile)**
+
+| Contract | Non-commercial net | Commercial net |
+|---|---|---|
+| US 10Y | -1,048,899 | +978,989 |
+| JPY | +116,317 | -111,500 |
+| NatGas | -262,984 | +261,783 |
+| EUR/USD | -142,710 | +109,292 |
+| Crude | +63,136 (below 🔴 low) | -83,522 (above 🔴 high) |
+
+**WEEKLY CHANGE**
+- 🔴 Copper: commercial +15,156 (🔴 above 13.5k).
+- 🟡 Copper: non-commercial -11,127.
+- 🟡 Gold: commercial +23,772, non-commercial -23,975.
+- 🟡 CAD: commercial +14,359, non-commercial -12,456.
+- 🟡 S&P: commercial -48,206, a marginal breach of 48k.
+
+Everything else is ⚪.
+
+---
+
+## SENTIMENT DASHBOARD (row dated 21.11.2026, so it may lag the week by one)
+
+- **[AAII]** Bull 33.3 / Bear 42.2, spread -8.9pp. WoW N/A, so no tag. Bear-leaning.
+- **[FEAR/GREED]** CNN 11, Extreme Fear. Zone cross N/A.
+- **[PUT/CALL]** Total 1.01 (fear). Equity 0.62, index 1.20, SP500 1.21.
+- **[SURPRISE]** Citi ESI 51.8: data beating expectations.
+- **[FCI]** GS FCI -0.48. Change N/A, direction N/A.
+- **[BUND]** 10Y: N/A.
+- 🟡 **[BDI]** 2,914, -106.
+- 🔴 **[GSCI]** 653.5, -33.2 (above 20pt threshold). Broad commodity drop.
+- 🟡 **[OIL PRODUCTION]** US 14.065M bpd, +33k.
+- ⚪ **[DISTILLATE]** 105.616M bbl, +0.715M.
+- 🟡 **[GASOLINE]** 217.682M bbl, +1.733M.
+- ⚪ **[CRUDE]** 418.906M bbl, +1.109M.
+- Inventory week ending 2026-11-20. Weekly price direction for that week is N/A, so no divergence call. Builds alongside a GSCI drop are consistent with soft demand.
+
+---
+
+## LIQUIDITY / LABOUR PLUMBING
+
+- 🔴 **SRF:** cumulative 23.152 (units unstated, thresholds in $B), +23.042 vs last week's 0.11, 8 repo ops. Peak day was Friday 2026-11-27 at 23.15, so nearly all usage hit Friday. Not resolved by Friday close, so no downgrade.
+- **DISCOUNT WINDOW:** N/A, so DUAL STRESS cannot be confirmed.
+- 🟡 **WARN:** running notices 92,387 (🟡). Workers 10,044,052 (🟡 by threshold, but the feed tags it NOISE, an unreconciled conflict). Window is rolling 30 days, so WoW N/A. Not structural (no 2 consecutive 🔴 weeks).
+- ⚪ **ZEW:** 35.6, +7.5 MoM. Normal level, below the 12-point change threshold.
+- **CHINA TSF:** skipped (no new data).
+- ⚠️ The series with current_pct 3.29 and the weekly observations (8,886 / 9,055 / 9,268 / 9,219 / 9,538) are unlabeled. They are excluded from analysis.
+
+---
+
+## SECTOR ROTATION
+
+- **Cycle:** CYCLICAL (expansion / early cycle). Defense score 1 vs cyclical score 3. Rising or falling vs last week: N/A.
+- 🟡 **Strongest ratio:** XLY/XLP 1.2945, +4.13% WoW, -2.53% MoM, -13.41% YoY. The weekly bounce sits inside a monthly and yearly downtrend.
+- ⚪ XLF/XLU +2.25% WoW. XLK/SPY +1.81% WoW but -11.08% MoM.
+- ⚪ XLE/SPY -3.42% WoW. XLV/SPY -1.56% WoW but +8.68% MoM.
+- **Small vs large:** IWM/SPY +1.05% WoW, no small-cap stress signal.
+- **Value vs growth:** IVE/IVW -1.42% WoW (growth leading) but +11.22% MoM (value leading). Mixed.
+- **Contradictions:** the feed's "Healthcare outperforming" signal conflicts with XLV/SPY -1.56% WoW. The "Growth outperforming" signal conflicts with the +11.22% MoM value trend. "Early cycle" also conflicts with F&G 11, VIX above 25 and widening EMBI.
+
+---
+
+## WEEKLY QUESTIONS
+
+**General**
+- **Dominant narrative:** the Nvidia-driven equity rebound against persistent hedging. Last week was a risk-off rout (VIX 31), so partial shift.
+- **Biggest surprise:** the 6.5% Nasdaq surge with VIX still above 25.
+- **Consensus test:** price action contradicted risk-on. Credit, VIX and SOFR-IORB did not confirm it.
+- **Early warnings:** EMBI widening, NFCI tightening, SRF 23.15 on Friday, CHF strength.
+- **Watch next week:** (1) SRF follow-through into month-end, (2) WTI $80 support and Hormuz, (3) VIX 25 and December FOMC positioning, (4) the delayed COT release.
+
+**Stress & liquidity**
+- VIX term structure, bank credit, CP and housing composites are N/A in the feed.
+- Liquidity composite: net system liquidity rose (size N/A).
+- **Divergence:** SRF is signaling funding stress while SOFR-IORB is negative (a looser-cash signal). Cause of the negative spread is not determinable from the feed.
+
+**Commodities**
+- **Unusual stress:** GSCI -33.2, and oil near the $80 support.
+- **Largest move:** gold +2.9% Friday, driven by safe-haven flows rather than yields. Crude and gasoline builds point to supply and demand softness, and COT is stale.
+
+**Pattern flags**
+- **Converging stress:** unconfirmable (VIX backwardation and discount window both N/A).
+- **3+ week trends:** EMBI widening and NFCI tightening continue. The 10Y decline stalled.
+- **WARN vs labour:** diverging. WARN is 🟡 while claims are low at 189k. WARN leads claims by about 60 days.
